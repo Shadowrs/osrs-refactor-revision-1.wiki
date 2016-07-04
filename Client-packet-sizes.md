@@ -34,6 +34,15 @@ If a packet contains:
 | Long      | 8     |
 | tri-byte  | 3     |
 
+### Fixed-size packet example
+
+	if (var0 == 1) {
+		client.secureBuf.putOpcode(63);
+		client.secureBuf.writeInt(var1); // 4 bytes
+		client.secureBuf.writeShort(var2); // 2 bytes
+		// total 6
+	}
+
 ## Var-byte and var-short packet sizes
 When a packet contains non-fixed length information such as a String, the size is dynamic. In order for the server to be able to tell the actual size, an extra byte or short indicating the size. 
 
@@ -66,3 +75,10 @@ These are sent to the server when you interact with the client.
 | 111 | 2 | |
 | 119 | 2 | |
 | 41 | varbyte | |
+| 228 | ? | flush secondary buffer? |
+| 63 | 6 | |
+| 87 | 6 | |
+| 238 | 6 | |
+| 240 | 6 | |
+| 153 | 6 | |
+| 232 | 6 | |
