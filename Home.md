@@ -16,7 +16,7 @@ Investigate the Login protocol (TODO)
 After you have completed the login protocol, when you login it will look this the below picture. You cannot move, and will disconnect within a couple of seconds. To stop the disconnection, you need to send the _player update packet_ from the server to the client. 
 
 ### The Player Update protocol
-TODO
+![See this page](https://github.com/Shadowrs/osrs-refactor-revision-1/wiki/Player-Update-protocol)
 
 ### Cache tools for revision 400+ file system
 [Free's cache library](https://www.rune-server.org/runescape-development/rs2-client/projects/633134-rs2-cache-library.html) - based on [Bubbletan's RSCEL library](https://www.rune-server.org/runescape-development/rs2-client/tools/583241-runescape-cache-editing-library.html)
