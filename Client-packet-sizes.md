@@ -47,6 +47,9 @@ so opcode 90 can be any length depending on how many character there are in the 
 ## Non-fixed -- aka _variable_ packet example
 
 
+						client.secureBuf.putOpcode(41);
+						client.secureBuf.writebyte(GameBuf.lengthOf(string)); // the size of this variable-length packet. 
+						client.secureBuf.writeString(string);
 
 ## Client packet sizes
 These are sent to the server when you interact with the client.
@@ -59,3 +62,8 @@ These are sent to the server when you interact with the client.
 | 60            | 1          |                |
 | 214           | 1          |                |
 | 71          | 13          | Appearance - makeover mage  |
+| 246 | 2 | |
+| 78 | 2 | |
+| 111 | 2 | |
+| 119 | 2 | |
+| 41 | varbyte | |
