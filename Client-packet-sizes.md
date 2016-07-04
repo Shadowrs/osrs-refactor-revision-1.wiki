@@ -38,6 +38,10 @@ If a packet contains:
 ## Client packet sizes
 These are sent to the server when you interact with the client.
 
-| Packet ID     | Size |
-| ------------- | ---- |
-| x             | cx   |
+| Packet ID     | Size       |
+| ------------- | ---------- |
+| 185           | 1          |
+| 30            | varbyte    |
+| 176           | 1          |
+| 60            | 1          |
+| 214           | 1          |
