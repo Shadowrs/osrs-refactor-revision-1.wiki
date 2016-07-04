@@ -61,6 +61,9 @@ so opcode 90 can be any length depending on how many character there are in the 
 
 ## Client packet sizes
 These are sent to the server when you interact with the client.
+Here are most packets. I haven't gone through the 53 uses in class78 or the 11 uses in class46. 
+
+**Total identified: 26/90**
 
 | Packet ID     | Size       | Contents       |
 | ------------- | ---------- | -------------- |
