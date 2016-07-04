@@ -7,7 +7,7 @@ Here are a few steps to follow when starting off with a fresh deob to get it con
 1. [Disable RSA](https://github.com/Shadowrs/osrs-refactor-revision-1/wiki/How-to-disable-RSA)
 2. [Disable ISAAC](https://github.com/Shadowrs/osrs-refactor-revision-1/wiki/How-to-disable-ISAAC)
 3. [Change the cache loading directory](https://github.com/Shadowrs/osrs-refactor-revision-1/wiki/Change-the-cache-directory)
-4. Identify ALL client-to-server packet sizes (takes a bit)
+4. Identify ALL [client-to-server packet sizes](https://github.com/Shadowrs/osrs-refactor-revision-1/wiki/Client-packet-sizes) (takes a bit)
 5. Locate [server-to-client packet size array](https://github.com/Shadowrs/osrs-refactor-revision-1/wiki/Locate-server-packet-sizes) (takes seconds compared to #4)
 
 ### The login protocol
