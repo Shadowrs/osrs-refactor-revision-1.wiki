@@ -34,6 +34,15 @@ If a packet contains:
 | Long      | 8     |
 | tri-byte  | 3     |
 
+Var-byte and var-short packet sizes
+When a packet contains non-fixed length information such as a String, the size is dynamic. In order for the server to be able to tell the actual size, an extra byte or short indicating the size. 
+
+An example of a variable-size packet:
+opcode(90)
+string("hello") -- 5 bytes, one for each character
+string("hellomate") - 9 bytes. 
+
+so opcode 90 can be any length depending on how many character there are in the string.
 
 ## Client packet sizes
 These are sent to the server when you interact with the client.
