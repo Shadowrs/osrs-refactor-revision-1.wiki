@@ -18,3 +18,5 @@ After you have completed the login protocol, when you login it will look this th
 ### The Player Update protocol
 TODO
 
+### Cache tools for revision 400+ file system
+[Free's cache library](https://www.rune-server.org/runescape-development/rs2-client/projects/633134-rs2-cache-library.html) - based on [Bubbletan's RSCEL library](https://www.rune-server.org/runescape-development/rs2-client/tools/583241-runescape-cache-editing-library.html)
