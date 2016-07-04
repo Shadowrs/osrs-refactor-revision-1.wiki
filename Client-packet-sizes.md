@@ -16,6 +16,23 @@ writebyte - writes a byte with value '0'
 
 By having a decent knowledge of the structure of all of the packets, you can mix and match structures until you find out what type of action the packet represents, such as clicking an object, player, npc, button or walking to a Tile.
 
+## How to work out a packet's size
+The size is how many _bytes_ in total, excluding the opcode, the packet is.
+If a packet contains byte, byte, byte, the size is 3
+A byte, short, byte is 4
+An Int, byte, Int is 9
+An Int, Short, byte is 7
+A long, byte is 9
+
+## Data type sizes
+| Type      | Bytes |
+| --------- | ----  |
+| Byte      | 1     |
+| Short     | 2     |
+| Int       | 4     |
+| Long      | 8     |
+| tri-byte  | 3     |
+
 
 ## Client packet sizes
 These are sent to the server when you interact with the client.
