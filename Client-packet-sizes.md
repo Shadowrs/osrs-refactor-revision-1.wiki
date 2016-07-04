@@ -82,3 +82,12 @@ These are sent to the server when you interact with the client.
 | 240 | 6 | |
 | 153 | 6 | |
 | 232 | 6 | |
+| 231 | varbyte | add ignore |
+| 203 | varbyte | add friend |
+| 72 | varbyte | classcheck packet (antiban/cheat) |
+| 161 | 4 | mouse click |
+| 79 | 4 | ? |
+| 178 | 1 | some flag either 0 or 1 |
+| 2 | 9 | guessing walking |
+| 38 | ? | ? |
+| 228 | ? | ? |
