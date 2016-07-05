@@ -104,6 +104,7 @@ ___
 
 ## Smart / compact
 
+#### read
 	public int getSmart() {
 		int peek = payload.get(payload.position());
 		if(peek < 128) {
@@ -121,3 +122,22 @@ ___
 		}
 	}
 
+#### write
+
+	public PacketBuilder putSmart(int val) {
+		if(val >= 128) {
+			writeShort((val + 32768));
+		} else {
+			writeByte((byte) val);
+		}
+		return this;
+	}
+
+	public PacketBuilder writeSmart(int val) {
+		if(val >= 128) {
+			writeShort((val + 49152));
+		} else {
+			writeByte((byte) (val + 64));
+		}
+		return this;
+	}
