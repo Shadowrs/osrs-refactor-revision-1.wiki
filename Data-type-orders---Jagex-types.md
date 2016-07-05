@@ -72,12 +72,12 @@ ___
 
 ### reading integers
 
-read LE
+read BE
     
-		return (payload.get() & 0xff)
-			| ((payload.get() & 0xff) << 8)
-		    | ((payload.get() & 0xff) << 16)
-		    | ((payload.get() & 0xff) << 24);
+		return (payload.get() & 0xff << 24)
+			| ((payload.get() & 0xff) << 16)
+		    | ((payload.get() & 0xff) 8)
+		    | ((payload.get() & 0xff));
 
 or the default readInt() method of any networking library used
 
