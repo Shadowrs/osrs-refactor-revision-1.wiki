@@ -20,6 +20,7 @@ Signed value ranges from 0, MAXVALUE
 Unsigned value ranges from (0-(MAXVALUE/2)) - (0+(MAXVALUE/2))
 
 Such as;
+
 | Data Type | Signed range | Unsigned range |
 | --------- | ------------ | -------------- |
 | Byte | 0-255 | -127..+128 |
