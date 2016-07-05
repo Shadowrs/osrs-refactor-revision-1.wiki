@@ -107,18 +107,17 @@ ___
 	public int getSmart() {
 		int peek = payload.get(payload.position());
 		if(peek < 128) {
+			return ((get() & 0xFF) - 64);
+		} else {
+			return ((readShort() & 0xFFFF) - 49152);
+		}
+	}
+	public int getUSmart() {
+		int peek = payload.get(payload.position());
+		if(peek < 128) {
 			return (get() & 0xFF);
 		} else {
 			return (readShort() & 0xFFFF) - 32768;
 		}
 	}
 
-
-	public int getUSmart() {
-		int peek = payload.get(payload.position());
-		if(peek < 128) {
-			return ((get() & 0xFF) - 64);
-		} else {
-			return ((readShort() & 0xFFFF) - 49152);
-		}
-	}
