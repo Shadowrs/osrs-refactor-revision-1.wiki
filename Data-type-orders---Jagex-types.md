@@ -39,13 +39,14 @@ Such as;
 
 ## Examples
 
-write Int v2
 
-	public void putIntV2(final int var1) {
-		backing[++pos - 1] = (byte) (var1 >> 16);
-		backing[++pos - 1] = (byte) (var1 >> 24);
-		backing[++pos - 1] = (byte) var1;
-		backing[++pos - 1] = (byte) (var1 >> 8);
+write BE int
+
+	public void writeIntLE(final int var1) {
+		backing[pos - var1 - 4] = (byte) (var1 >> 24);
+		backing[pos - var1 - 3] = (byte) (var1 >> 16);
+		backing[pos - var1 - 2] = (byte) (var1 >> 8);
+		backing[pos - var1 - 1] = (byte) var1;
 	}
 
 write LE int
@@ -57,11 +58,20 @@ write LE int
 		backing[++pos - 1] = (byte) (var1 >> 24);
 	}
 
-write BE int
+write in v1 (reverse middle) 
 
-	public void writeIntLE(final int var1) {
-		backing[pos - var1 - 4] = (byte) (var1 >> 24);
-		backing[pos - var1 - 3] = (byte) (var1 >> 16);
-		backing[pos - var1 - 2] = (byte) (var1 >> 8);
-		backing[pos - var1 - 1] = (byte) var1;
+	public void writeIntV1(final int var1) {
+		backing[++pos - 1] = (byte) (var1 >> 8);
+		backing[++pos - 1] = (byte) var1;
+		backing[++pos - 1] = (byte) (var1 >> 24);
+		backing[++pos - 1] = (byte) (var1 >> 16);
+	}
+
+write Int v2 (middle)
+
+	public void putIntV2(final int var1) {
+		backing[++pos - 1] = (byte) (var1 >> 16);
+		backing[++pos - 1] = (byte) (var1 >> 24);
+		backing[++pos - 1] = (byte) var1;
+		backing[++pos - 1] = (byte) (var1 >> 8);
 	}
