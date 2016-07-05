@@ -17,8 +17,8 @@ Java default: Signed
 
 Read more on the [Java docs](http://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html)
 
-Signed value ranges from 0, MAXVALUE
-Unsigned value ranges from (0-(MAXVALUE/2)) - (0+(MAXVALUE/2))
+* Signed value ranges from 0 to MAXVALUE
+* Unsigned value ranges from (0-(MAXVALUE/2)) to (0+(MAXVALUE/2))
 
 Such as;
 
