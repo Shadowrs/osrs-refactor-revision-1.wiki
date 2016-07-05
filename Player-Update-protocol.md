@@ -304,3 +304,91 @@ Pastebin (raw) TODO
 Once the packet is sent every server cycle (600ms) the client will not disconnect and, providing the encoding on the appearance block is correct, you will see your rendered Character
 
 ![alt](https://i.gyazo.com/9fee2a2492e9ee0a7f825ae456113b1a.png)
+
+## Appearance block
+
+
+	private Packet looks(PacketBuilder packet, Player user) {
+		Appearance looks = user.getAppearance();
+		PacketBuilder lookbuf = new PacketBuilder();
+		
+		lookbuf.writeByte(looks.getGender()); // gender
+		lookbuf.writeByte(user.getPrayers().getPkIcon());
+		lookbuf.writeByte(user.getPrayers().getHeadIcon());
+
+		if (looks.isInvisible()) {//will appear on the minimap to others, just not visible. still in other peoples player updating.
+			for (int i = 0; i < 12; i++) {
+				lookbuf.writeByte(0);
+			}
+		} else if (looks.isNpc()) {
+			lookbuf.writeLEShort(-1);
+			lookbuf.writeLEShort(looks.getNpcId());
+		} else {
+			for (int i = 0; i < 4; i++) {//slot 0-3 aka 
+				if (valid(user, i)) {
+					lookbuf.writeLEShort(0x200 + worn(user, i));//512 + x
+				} else {
+					lookbuf.writeByte(0);
+				}
+			}
+			
+			// arms, for armless platebodies or chainmail
+			lookbuf.writeLEShort(valid(user, EquipSlot.PLATE_SLOT)
+					? 0x200 + worn(user, 4) : 0x100 + looks.getLook(Looks.ARMS)); // chest 256+x
+
+			// shield has no appearance
+			if (valid(user, EquipSlot.SHIELD_SLOT)) {
+				lookbuf.writeLEShort(0x200 + worn(user, 5));//512 + x
+			} else {
+				lookbuf.writeByte(0);
+			}
+			
+			// item chest again :O
+			Item chest = user.getEquipment().getSlot(EquipSlot.PLATE_SLOT);
+			lookbuf.writeLEShort(!valid(user, EquipSlot.PLATE_SLOT) || !ItemData.isFullBody(chest)
+					? 0x100 + looks.getLook(Looks.CHEST) : 0x200 + chest.getId());//512 +plate
+			
+			// player legs
+			lookbuf.writeLEShort(!valid(user, EquipSlot.LEGS_SLOT) 
+					? 0x100 + looks.getLook(Looks.LEGS) : 0x200 + worn(user, 7));
+			
+			// player's head
+			Item hat = user.getEquipment().getSlot(EquipSlot.HELMET_SLOT);
+			if (valid(user, 0) && (ItemData.isFullHat(hat) || ItemData.isFullMask(hat))) {
+				lookbuf.writeByte(0); // don't send our head
+			} else {
+				lookbuf.writeLEShort(0x100 + looks.getLook(Looks.HEAD));
+			}
+			
+			// hands
+			lookbuf.writeLEShort(!valid(user, EquipSlot.GLOVES_SLOT) 
+					? 0x100 + looks.getLook(Looks.HANDS) : 0x200 + worn(user, 9));
+			
+			// feet
+			lookbuf.writeLEShort(!valid(user, EquipSlot.BOOTS_SLOT )
+					? 0x100 + looks.getLook(6) : 0x200 + worn(user, 10));
+			
+			// beard
+			if (hat != null && ItemData.isFullMask(hat)) {
+				lookbuf.writeByte(0);
+			} else {
+				lookbuf.writeLEShort(0x100 + looks.getLook(Looks.BEARD));
+			}
+			//colors was here with non vis non pnpc
+		}
+		for (int colour : looks.getColoursArray()) {
+			lookbuf.writeByte(colour);
+		}
+		lookbuf.writeLEShort(user.getVariables().getStandAnimation());//stand
+		lookbuf.writeLEShort(user.getVariables().getTurnAnimation());//stand turn
+		lookbuf.writeLEShort(user.getVariables().getWalkAnimation());//walk
+		lookbuf.writeLEShort(user.getVariables().getTurn180Animation());//turn 180
+		lookbuf.writeLEShort(user.getVariables().getTurn90Clockwise());//turn 90 cw
+		lookbuf.writeLEShort(user.getVariables().getTurn90CounterClockwise());//turn 90 ccw
+		lookbuf.writeLEShort(user.getVariables().getRunAnimation());//run
+
+		lookbuf.writeString(user.attribOr(AttribKey.displayname, user.getName())); // display name
+		lookbuf.writeByte(user.getSkills().getCombatLevel()); // combat level
+		lookbuf.writeLEShort(0); // skill level?
+		return lookbuf.toPacket();
+	}
