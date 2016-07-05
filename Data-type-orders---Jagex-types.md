@@ -16,7 +16,7 @@ Note: these are all integers. Another [explanation](https://www.rune-server.org/
 
 | Type | example |
 | LE | `code |
-| | UBE
+| . | UBE |
 
 ### Signed & unsigned
 Java default: Signed
