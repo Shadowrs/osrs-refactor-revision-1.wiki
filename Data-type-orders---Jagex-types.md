@@ -39,20 +39,21 @@ Such as;
 
 ## Examples
 
+### writing integers 
 
-write big endian (_BE_) int - **default**, same as writeType methods in networking libraries. Smallest, **non-shifted value comes first**. 
-
-		backing[++pos - 1] = (byte) var1;
-		backing[++pos - 1] = (byte) (var1 >> 8);
-		backing[++pos - 1] = (byte) (var1 >> 16);
-		backing[++pos - 1] = (byte) (var1 >> 24);
-
-write LE int (little end, largest shift first)
+default: write BE (big end) int. largest shift first. 
 
 		backing[pos - var1 - 4] = (byte) (var1 >> 24);
 		backing[pos - var1 - 3] = (byte) (var1 >> 16);
 		backing[pos - var1 - 2] = (byte) (var1 >> 8);
 		backing[pos - var1 - 1] = (byte) var1;
+
+write LE int (_little end, no shift_ first)
+
+		backing[++pos - 1] = (byte) var1;
+		backing[++pos - 1] = (byte) (var1 >> 8);
+		backing[++pos - 1] = (byte) (var1 >> 16);
+		backing[++pos - 1] = (byte) (var1 >> 24);
 
 write in v1 (middle). shift 8 first. 
 
@@ -67,3 +68,37 @@ write Int v2 (reverse middle). shift 8 last
 		backing[++pos - 1] = (byte) (var1 >> 24);
 		backing[++pos - 1] = (byte) var1;
 		backing[++pos - 1] = (byte) (var1 >> 8);
+___
+
+### reading integers
+
+read LE
+    
+		return (payload.get() & 0xff)
+			| ((payload.get() & 0xff) << 8)
+		    | ((payload.get() & 0xff) << 16)
+		    | ((payload.get() & 0xff) << 24);
+
+or the default readInt() method of any networking library used
+
+read LE
+
+		return (payload.get() & 0xff)
+			| ((payload.get() & 0xff) << 8)
+		    | ((payload.get() & 0xff) << 16)
+		    | ((payload.get() & 0xff) << 24);
+
+read v1
+
+		return ((payload.get() & 0xff) << 8)
+		     | ((payload.get() & 0xff))
+		     | ((payload.get() & 0xff) << 24)
+		     | ((payload.get() & 0xff) << 16);
+
+read v2 (inverse)
+
+		return ((payload.get() & 0xff) << 16)
+			 | ((payload.get() & 0xff) << 24)
+			 | ((payload.get() & 0xff))
+			 | ((payload.get() & 0xff) << 8);
+___
