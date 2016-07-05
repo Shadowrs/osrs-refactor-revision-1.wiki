@@ -12,6 +12,9 @@ They swap around the byte order of shorts, tribytes, ints, longs etc just to mak
 * Middle ending - starts with shift8
 * Inverse middle - ends with shift 8
 
+### Smart
+Writes a given value as a byte or short depending on the signed size
+
 See also: [474 protocol explained](https://www.rune-server.org/runescape-development/rs2-server/informative-threads/231275-474-depth-analysis-474-protocol.html)
 
 ### Signed & unsigned
@@ -97,3 +100,25 @@ read v2 (inverse)
 			 | ((payload.get() & 0xff))
 			 | ((payload.get() & 0xff) << 8);
 ___
+
+
+## Smart / compact
+
+	public int getSmart() {
+		int peek = payload.get(payload.position());
+		if(peek < 128) {
+			return (get() & 0xFF);
+		} else {
+			return (readShort() & 0xFFFF) - 32768;
+		}
+	}
+
+
+	public int getUSmart() {
+		int peek = payload.get(payload.position());
+		if(peek < 128) {
+			return ((get() & 0xFF) - 64);
+		} else {
+			return ((readShort() & 0xFFFF) - 49152);
+		}
+	}
