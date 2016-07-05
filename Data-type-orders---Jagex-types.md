@@ -40,38 +40,30 @@ Such as;
 ## Examples
 
 
-write BE int
+write big endian (_BE_) int - **default**, same as writeType methods in networking libraries. Smallest, **non-shifted value comes first**. 
 
-	public void writeIntLE(final int var1) {
+		backing[++pos - 1] = (byte) var1;
+		backing[++pos - 1] = (byte) (var1 >> 8);
+		backing[++pos - 1] = (byte) (var1 >> 16);
+		backing[++pos - 1] = (byte) (var1 >> 24);
+
+write LE int (little end, largest shift first)
+
 		backing[pos - var1 - 4] = (byte) (var1 >> 24);
 		backing[pos - var1 - 3] = (byte) (var1 >> 16);
 		backing[pos - var1 - 2] = (byte) (var1 >> 8);
 		backing[pos - var1 - 1] = (byte) var1;
-	}
 
-write LE int
+write in v1 (middle). shift 8 first. 
 
-	public void writeLEInt(final int var1) {
-		backing[++pos - 1] = (byte) var1;
-		backing[++pos - 1] = (byte) (var1 >> 8);
-		backing[++pos - 1] = (byte) (var1 >> 16);
-		backing[++pos - 1] = (byte) (var1 >> 24);
-	}
-
-write in v1 (middle) 
-
-	public void writeIntV1(final int var1) {
 		backing[++pos - 1] = (byte) (var1 >> 8);
 		backing[++pos - 1] = (byte) var1;
 		backing[++pos - 1] = (byte) (var1 >> 24);
 		backing[++pos - 1] = (byte) (var1 >> 16);
-	}
 
-write Int v2 (reverse middle)
+write Int v2 (reverse middle). shift 8 last
 
-	public void putIntV2(final int var1) {
 		backing[++pos - 1] = (byte) (var1 >> 16);
 		backing[++pos - 1] = (byte) (var1 >> 24);
 		backing[++pos - 1] = (byte) var1;
 		backing[++pos - 1] = (byte) (var1 >> 8);
-	}
