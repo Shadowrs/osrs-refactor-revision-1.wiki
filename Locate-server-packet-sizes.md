@@ -46,3 +46,10 @@ Find the usage for code which resembles this structure, and rename to match:
 
 You've now identified packet reading in the client. This is where packets from the server are decoded. In the above line, there is an Integer array (**_Class95.PACKETSIZES_**), these are the incoming packet sizes. Take note of where this array is located, as it is helpful to know packet sizes later, when you are creating packets within the server which you'll send to the client.
 
+## Packet sizes
+
+| size | type |
+| ---- | ---- |
+>= 0 | fixed length
+-1 | varbyte
+-2 | varshort
