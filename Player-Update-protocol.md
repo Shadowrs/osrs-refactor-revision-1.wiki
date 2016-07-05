@@ -289,4 +289,11 @@ This is how the client decodes the packet.
 
 ## Server implementation
 
-TODO
+Pastebin (raw) TODO
+
+
+## Result
+
+Once the packet is sent every server cycle (600ms) the client will not disconnect and, providing the encoding on the appearance block is correct, you will see your rendered Character
+
+![alt](https://i.gyazo.com/9fee2a2492e9ee0a7f825ae456113b1a.png)
