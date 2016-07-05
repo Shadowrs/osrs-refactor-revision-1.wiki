@@ -14,7 +14,8 @@ They swap around the byte order of shorts, tribytes, ints, longs etc just to mak
 
 ### Signed & unsigned
 Java default: Signed
-[Java docs](http://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html)
+
+Read more on the [Java docs](http://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html)
 
 Signed value ranges from 0, MAXVALUE
 Unsigned value ranges from (0-(MAXVALUE/2)) - (0+(MAXVALUE/2))
