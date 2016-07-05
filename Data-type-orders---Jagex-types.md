@@ -22,10 +22,12 @@ Read more on the [Java docs](http://docs.oracle.com/javase/tutorial/java/nutsand
 
 Such as;
 
-| Data Type | Signed range | Unsigned range |
-| --------- | ------------ | -------------- |
-| Byte | 0-255 | -127..+128 |
-| short | 0-32767 | -16383..16384 |
+| Data Type | Signed range | Unsigned range | * possibilities |
+| --------- | ------------ | -------------- | --------- |
+| Byte | 0-255 | -127..+128 | 256 |
+| short | 0-32767 | -16383..16384 | 32768 |
+| int | 0-2.1b | -1.05b .. 1.05b | 2.1b |
+| long | 0-4.3 trillion | .. | 4.3 trillion |
 
 
 ## Examples
