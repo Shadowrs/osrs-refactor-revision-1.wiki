@@ -291,6 +291,13 @@ This is how the client decodes the packet.
 
 Pastebin (raw) TODO
 
+## Important notes
+* If your region is changing, you must send the region packet with xteas before the update packet
+* In OSRS, Jagex reverses the bytes of the appearance block. You have to send the information backwards.
+
+		Packet looks = looks(packet, user);
+		packet.writeByteS(looks.length()); // varbyte length
+		packet.writeReverse(looks.payload().array(), 0, looks.length());
 
 ## Result
 
