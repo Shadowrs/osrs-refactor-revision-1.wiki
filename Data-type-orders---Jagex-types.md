@@ -58,7 +58,7 @@ write LE int
 		backing[++pos - 1] = (byte) (var1 >> 24);
 	}
 
-write in v1 (reverse middle) 
+write in v1 (middle) 
 
 	public void writeIntV1(final int var1) {
 		backing[++pos - 1] = (byte) (var1 >> 8);
@@ -67,7 +67,7 @@ write in v1 (reverse middle)
 		backing[++pos - 1] = (byte) (var1 >> 16);
 	}
 
-write Int v2 (middle)
+write Int v2 (reverse middle)
 
 	public void putIntV2(final int var1) {
 		backing[++pos - 1] = (byte) (var1 >> 16);
