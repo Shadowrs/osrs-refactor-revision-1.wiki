@@ -15,7 +15,7 @@ They swap around the byte order of shorts, tribytes, ints, longs etc just to mak
 Note: these are all integers. Another [explanation](https://www.rune-server.org/runescape-development/rs2-server/informative-threads/231275-474-depth-analysis-474-protocol.html) thread
 
 | Type | example |
-| LE | `code |
+| LE |      code |
 | . | UBE |
 
 ### Signed & unsigned
