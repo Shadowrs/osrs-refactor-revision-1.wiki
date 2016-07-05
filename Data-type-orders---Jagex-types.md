@@ -2,22 +2,17 @@
 They swap around the byte order of shorts, tribytes, ints, longs etc just to make it an even larger pain. 
 
 ### Extra types:
-* S (subtract)
-* A (Add)
-* N (negative)
+* S (subtract) is 128-value
+* A (Add) is value+128
+* N (negative) is 0-value
 
 ### Orders:
-* BE (big ending) - default
-* LE (little ending)
-* Middle ending
-* Inverse middle ffs does it ever end
+* BE (big ending) - default with the largest shift first
+* LE (little ending) - non-shifted first
+* Middle ending - starts with shift8
+* Inverse middle - ends with shift 8
 
-Note: these are all integers. Another [explanation](https://www.rune-server.org/runescape-development/rs2-server/informative-threads/231275-474-depth-analysis-474-protocol.html) thread
-
-| Type | read | write | 
-| ---- | ---- | ----- |
-| Unsigned, negative byte | ` return (0 - backing[++pos - 1]) & 255;` | `.` |
-| Signed negative byte | `.` | `backing[++pos - 1] = (byte) (0 - var1);`  |
+See also: [474 protocol explained](https://www.rune-server.org/runescape-development/rs2-server/informative-threads/231275-474-depth-analysis-474-protocol.html)
 
 ### Signed & unsigned
 Java default: Signed
