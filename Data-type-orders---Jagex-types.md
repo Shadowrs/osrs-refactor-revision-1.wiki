@@ -24,10 +24,10 @@ Such as;
 
 | Data Type | Signed range | Unsigned range | * possibilities |
 | --------- | ------------ | -------------- | --------- |
-| Byte | 0-255 | -127..+128 | 256 |
-| short | 0-32767 | -16383..16384 | 32768 |
-| int | 0-2.1b | -1.05b .. 1.05b | 2.1b |
-| long | 0-4.3 trillion | .. | 4.3 trillion |
+| Byte | -127..+128 | 0-255 | 256 |
+| short | -16383..16384 | 0-32767 | 32768 |
+| int | -1.05b .. 1.05b | 0-2.1b | 2.1b |
+| long | -2.15T .. 2.15T | 0-4.3 T | 4.3 trillion |
 
 
 ## Examples
