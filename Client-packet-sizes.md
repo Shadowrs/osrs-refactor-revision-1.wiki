@@ -69,28 +69,28 @@ Here are most packets. I haven't gone through the 53 uses in class78 or the 11 u
 | ------------- | ---------- | -------------- |
 | 185           | 1          |                |
 | 30            | varbyte    |                |
-| 176           | 1          |                |
-| 60            | 1          |                |
-| 214           | 1          |                |
+| 176           | varbyte  |     game world wakling  |
+| 60            | varbyte    | minimap walking  |
+| 214           | varbyte   |   unknown walking  |
 | 71          | 13          | Appearance - makeover mage  |
-| 246 | 2 | |
-| 78 | 2 | |
-| 111 | 2 | |
-| 119 | 2 | |
-| 41 | varbyte | |
+| 246 | 2 | ?|
+| 78 | 2 | ?|
+| 111 | 2 | ?|
+| 119 | 2 | ?|
+| 41 | varbyte | ?|
 | 228 | ? | flush secondary buffer? |
-| 63 | 6 | |
-| 87 | 6 | |
-| 238 | 6 | |
-| 240 | 6 | |
-| 153 | 6 | |
-| 232 | 6 | |
+| 63 | 6 | ?|
+| 87 | 6 | ?|
+| 238 | 6 | ?|
+| 240 | 6 | ?|
+| 153 | 6 | ?|
+| 232 | 6 | ?|
 | 231 | varbyte | add ignore |
 | 203 | varbyte | add friend |
 | 72 | varbyte | classcheck packet (antiban/cheat) |
 | 161 | 4 | mouse click |
 | 79 | 4 | ? |
-| 178 | 1 | some flag either 0 or 1 |
-| 2 | 9 | guessing walking |
+| 178 | 1 | window in focus value 0 or 1 |
+| 2 | 9 | ? |
 | 38 | ? | ? |
 | 228 | ? | ? |
