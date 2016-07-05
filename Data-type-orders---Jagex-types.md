@@ -14,10 +14,10 @@ They swap around the byte order of shorts, tribytes, ints, longs etc just to mak
 
 Note: these are all integers. Another [explanation](https://www.rune-server.org/runescape-development/rs2-server/informative-threads/231275-474-depth-analysis-474-protocol.html) thread
 
-| Type | example |
-| ---- | ------- |
-| LE |      code |
-| .. | UBE |
+| Type | read | write | 
+| ---- | ---- | ----- |
+| Unsigned, negative byte | ` return (0 - backing[++pos - 1]) & 255;` | `.` |
+| Signed negative byte | `.` | `backing[++pos - 1] = (byte) (0 - var1);`  |
 
 ### Signed & unsigned
 Java default: Signed
@@ -38,3 +38,30 @@ Such as;
 
 
 ## Examples
+
+write Int v2
+
+	public void putIntV2(final int var1) {
+		backing[++pos - 1] = (byte) (var1 >> 16);
+		backing[++pos - 1] = (byte) (var1 >> 24);
+		backing[++pos - 1] = (byte) var1;
+		backing[++pos - 1] = (byte) (var1 >> 8);
+	}
+
+write LE int
+
+	public void writeLEInt(final int var1) {
+		backing[++pos - 1] = (byte) var1;
+		backing[++pos - 1] = (byte) (var1 >> 8);
+		backing[++pos - 1] = (byte) (var1 >> 16);
+		backing[++pos - 1] = (byte) (var1 >> 24);
+	}
+
+write BE int
+
+	public void writeIntLE(final int var1) {
+		backing[pos - var1 - 4] = (byte) (var1 >> 24);
+		backing[pos - var1 - 3] = (byte) (var1 >> 16);
+		backing[pos - var1 - 2] = (byte) (var1 >> 8);
+		backing[pos - var1 - 1] = (byte) var1;
+	}
