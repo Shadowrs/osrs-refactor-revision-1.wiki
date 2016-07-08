@@ -23,3 +23,10 @@ After you have completed the login protocol, when you login it will look this th
 
 ### Other
 * File server / Update protocol [rune-server](https://www.rune-server.org/runescape-development/rs-503-client-server/informative-threads/191916-update-protocol.html)
+
+### Notable protocol information which you might miss
+* Player update -> appearance mask -> size (byte) then packed data is written in reverse
+* 317 Npc updating -> the amount of bits used to write the 'npc type' value changes from 12-14 in some servers.
+* Clients will always disconnect if client packet sizes are not 100% correct.
+* btw when disabling rsa make sure the bigint.mod(ex, mod) is commented out, not the entire method HAHA otherwise the rsa block size is not written and byte order can get messed
+* disable osrs encryption post-rsa block which starts with username, we have no way to decode it
