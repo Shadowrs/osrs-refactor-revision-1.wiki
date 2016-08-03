@@ -47,7 +47,7 @@ Config
 * 32 - [view](https://gist.github.com/Shadowrs/804e80d750de6203e41fd3a0a4fc6cf3)
 * 33 - [view](https://gist.github.com/Shadowrs/c5b7a87b225f3cfcb152d33b0be3459a)
 
-Both 32 and 33 are used to generate an instance of [this class](https://gist.github.com/Shadowrs/3dd4ea8a07ef6b5589391aafaa6b8719)
+Both 32 and 33 are used to generate an instance of [this class](https://gist.github.com/Shadowrs/3dd4ea8a07ef6b5589391aafaa6b8719) and sometimes [this one](https://gist.github.com/Shadowrs/873c5f521a1e5f3d98c78237678a1d2f)
 
 
 Guessing they might be to do with placeholders if they use sprites
