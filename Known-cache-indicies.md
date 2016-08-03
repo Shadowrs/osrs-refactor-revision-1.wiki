@@ -39,3 +39,10 @@ Config
 * 14 - VarpBit Definition
 * 15 - Empty
 * 16 - Varp Definition
+
+
+**Rev 119 OSRS - NEW INDICIES -unknown use**
+
+* 19 -
+* 32 -
+* 33 -
