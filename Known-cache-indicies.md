@@ -44,8 +44,10 @@ Config
 **Rev 119 OSRS - NEW INDICIES -unknown use**
 
 * 19 - same as 15 which is odd. there is a class that uses both as shown [here](https://gist.github.com/Shadowrs/c219c3c0709f2b032890c5d80d4855fc)
-* 32 -
+* 32 - 
 * 33 -
 
+Both 32 and 33 are used to generate an instance of [this class](https://gist.github.com/Shadowrs/3dd4ea8a07ef6b5589391aafaa6b8719)
 
 
+Guessing they might be to do with placeholders if they use sprites
