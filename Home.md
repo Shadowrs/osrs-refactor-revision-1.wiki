@@ -28,5 +28,5 @@ After you have completed the login protocol, when you login it will look this th
 * Player update -> appearance mask -> size (byte) then packed data is written in reverse
 * 317 Npc updating -> the amount of bits used to write the 'npc type' value changes from 12-14 in some servers.
 * Clients will always disconnect if client packet sizes are not 100% correct.
-* btw when disabling rsa make sure the bigint.mod(ex, mod) is commented out, not the entire method HAHA otherwise the rsa block size is not written and byte order can get messed
-* disable osrs encryption post-rsa block which starts with username, we have no way to decode it
+* When disabling RSA, disable it properly (only the scrambling) and don't disable the actual method. The method writes a byte of data to indicate the size (in bytes) for the block of RSA data. 
+* The remaining data written during login included and after the players Username uses XTEA to scramble data further. 
